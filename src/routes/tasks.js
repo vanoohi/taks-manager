@@ -3,6 +3,7 @@ const router = express.Router()
 const authMiddleware = require('../middleware/authMiddleware')
 
 const task = require('../models/Task.js')
+const roleMiddleware = require('../middleware/roleMiddleware.js')
 
 router.post('/', authMiddleware, async (req,res) => {
     const name = req.body.name
@@ -39,5 +40,8 @@ router.delete('/:id', authMiddleware, async (req,res) =>{
     res.json('task deleted')
 } )
 
-
+router.get('/all', authMiddleware, roleMiddleware('admin'), async (req,res) =>{
+    const data = await task.find()
+    res.json(data)
+})
 module.exports = router
